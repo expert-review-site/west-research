@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Submission Received | Survey Teardown</title>
+  <title>Submission Received | West Research</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 
   <!-- Google tag (gtag.js) - Same tag ID as index.html -->
   <!--
@@ -17,38 +21,117 @@
   -->
 
   <style>
+    :root {
+      --paper: #faf9f6;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --line: #e4e4e7;
+      --line-dark: #d4d4d8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #fafafa;
-      color: #111827;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      border-bottom: 1px solid var(--line);
+      padding: 1.25rem 1.5rem;
+    }
+    .wordmark {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      max-width: 860px;
+      margin: 0 auto;
+      display: block;
+    }
+    main {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 1.5rem;
+      padding: 2.5rem 1.5rem;
     }
     .card {
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      max-width: 480px;
-      padding: 2.25rem;
-      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line-dark);
+      border-radius: 4px;
+      max-width: 520px;
+      width: 100%;
+      padding: 2.5rem 2.25rem;
     }
-    h1 { font-size: 1.75rem; margin-bottom: 0.75rem; }
-    p { color: #4b5563; line-height: 1.6; margin-bottom: 1.5rem; }
-    a { color: #0f766e; text-decoration: none; font-weight: 600; }
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--subtle);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+    .steps {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 1rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .steps div { margin-bottom: 0.45rem; }
+    .steps div:last-child { margin-bottom: 0; }
+    .steps strong { color: var(--ink); }
+    .back {
+      display: inline-block;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1px;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Request Received</h1>
-    <p>
-      Thanks for submitting your survey brief. I'll review the scope and confirm availability
-      along with next steps within one business day. No payment has been charged yet.
-    </p>
-    <a href="/">← Back to home</a>
-  </div>
+  <nav>
+    <a class="wordmark" href="./">West Research</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <div class="kicker">Intake Confirmed</div>
+      <h1>Your survey brief is in.</h1>
+      <p>
+        Thanks for submitting your draft. No payment has been charged yet—every submission is reviewed for scope and fit first.
+      </p>
+      <div class="steps">
+        <div><strong>1. Scope check:</strong> Within one business day, you'll receive an email confirming your tier and question count.</div>
+        <div><strong>2. Approval & invoice:</strong> If you'd like to proceed, a Stripe payment link will be included.</div>
+        <div><strong>3. 48-hour delivery:</strong> Once cleared, your annotated redline and rewrites arrive within 48 hours.</div>
+      </div>
+      <a class="back" href="./">← Return to West Research</a>
+    </div>
+  </main>
 </body>
 </html>
