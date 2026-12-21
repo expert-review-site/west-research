@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>West Research 48-Hour Survey Teardown | Stop Losing Leads to Flawed Surveys</title>
+  <title>West Research | Asynchronous Survey Audits & Methodology Review</title>
 
-  <!-- Google tag (gtag.js) - Replace AW-XXXXXXXXXX with your Google Ads ID -->
+  <!-- Typography: Editorial serif + clean humanist sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Google tag (gtag.js) - Uncomment and replace AW-XXXXXXXXXX with your Google Ads ID -->
   <!--
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
   <script>
@@ -18,163 +23,580 @@
 
   <style>
     :root {
-      --bg: #fafafa;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #0f766e;
-      --accent-dark: #115e59;
-      --border: #e5e7eb;
+      --paper: #faf9f6;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --line: #e4e4e7;
+      --line-dark: #d4d4d8;
+      --accent: #1e293b;
+      --accent-hover: #0f172a;
+      --bad-bg: #fef2f2;
+      --bad-ink: #991b1b;
+      --bad-line: #fecaca;
+      --good-bg: #f0fdf4;
+      --good-ink: #166534;
+      --good-line: #bbf7d0;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 820px; margin: 0 auto; padding: 3rem 1.25rem; }
-    header { text-align: center; padding-bottom: 2.5rem; }
-    .badge {
-      display: inline-block;
-      background: #ccfbf1;
-      color: var(--accent-dark);
-      font-size: 0.85rem;
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    nav {
+      border-bottom: 1px solid var(--line);
+      padding: 1.25rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .wordmark {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      color: var(--ink) !important;
+      font-weight: 500;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1px;
+    }
+
+    /* Hero */
+    header {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker {
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--subtle);
+      margin-bottom: 1.25rem;
     }
-    h1 { font-size: 2.4rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1rem; }
-    .subhead { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 auto 2rem; }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      max-width: 740px;
+      margin-bottom: 1.35rem;
+    }
+    .lead {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 630px;
+      margin-bottom: 2.25rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+    }
     .btn {
       display: inline-block;
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
-      font-weight: 600;
-      padding: 0.9rem 1.8rem;
-      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.85rem 1.65rem;
+      border-radius: 3px;
       transition: background 0.15s ease;
     }
-    .btn:hover { background: var(--accent-dark); }
-    .note { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; }
-    section { margin-top: 2.5rem; }
-    h2 { font-size: 1.5rem; margin-bottom: 1rem; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
+    .btn:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: 2px;
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .hero-meta {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      font-size: 0.85rem;
+      color: var(--subtle);
+    }
+
+    /* Sections */
+    section {
+      padding: 3.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section:last-of-type { border-bottom: none; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--subtle);
+      margin-bottom: 0.65rem;
+    }
+    h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
       margin-bottom: 1rem;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-    .price { font-size: 2rem; font-weight: 700; margin: 0.5rem 0; }
-    ul { padding-left: 1.25rem; color: var(--muted); }
-    li { margin-bottom: 0.45rem; }
-    .proof {
-      border-left: 4px solid var(--accent);
-      background: #f0fdfa;
-      padding: 1rem 1.25rem;
-      border-radius: 0 8px 8px 0;
-      color: var(--text);
-      margin-top: 1rem;
+    .section-intro {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 2rem;
     }
-    footer {
-      text-align: center;
+
+    /* Before & After Redline Specimen */
+    .specimen {
+      background: var(--surface);
+      border: 1px solid var(--line-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .specimen-head {
+      background: #f4f4f5;
+      border-bottom: 1px solid var(--line);
+      padding: 0.65rem 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .specimen-body {
+      padding: 1.5rem 1.25rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .redline-block {
+      padding: 1rem 1.15rem;
+      border-radius: 3px;
+      font-size: 0.96rem;
+    }
+    .redline-before {
+      background: var(--bad-bg);
+      border-left: 3px solid #dc2626;
+    }
+    .redline-after {
+      background: var(--good-bg);
+      border-left: 3px solid #16a34a;
+    }
+    .rl-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.45rem;
+    }
+    .redline-before .rl-tag { color: var(--bad-ink); }
+    .redline-after .rl-tag { color: var(--good-ink); }
+    .strike {
+      text-decoration: line-through;
+      color: #7f1d1d;
+    }
+    .annotation {
+      margin-top: 0.65rem;
       font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 3.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
+    }
+
+    /* Methodology Grid */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem 2rem;
+      margin-top: 1.5rem;
+    }
+    .method-item h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .method-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Pricing Table / Editorial Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      border: 1px solid var(--line-dark);
+      background: var(--surface);
+      border-radius: 4px;
+    }
+    .tier {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+    }
+    .tier:last-child { border-right: none; }
+    .tier-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+    }
+    .tier-price {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 500;
+      margin: 0.4rem 0 0.15rem;
+    }
+    .tier-scope {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.25rem;
+    }
+    .tier ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      flex-grow: 1;
+    }
+    .tier li {
+      padding-left: 1.15rem;
+      position: relative;
+      margin-bottom: 0.55rem;
+    }
+    .tier li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--subtle);
+    }
+    .tier .btn {
+      text-align: center;
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+    }
+    .tier-featured {
+      background: #f8fafc;
+    }
+
+    /* Bio */
+    .bio-box {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.75rem;
+      border-radius: 4px;
+    }
+    .monogram {
+      width: 76px;
+      height: 76px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+    }
+    .bio-box h3 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+    .bio-role {
+      font-size: 0.85rem;
+      color: var(--subtle);
+      margin-bottom: 0.85rem;
+    }
+    .bio-box p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .bio-links a {
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-dark);
+      margin-right: 1rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+    .faq-item {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-item h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .faq-item p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Intake */
+    .intake-card {
+      background: var(--surface);
+      border: 1px solid var(--line-dark);
+      border-radius: 4px;
+      padding: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0 3.5rem;
+      font-size: 0.85rem;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .tier { border-right: none; border-bottom: 1px solid var(--line); }
+      .tier:last-child { border-bottom: none; }
+      .bio-box { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="./">West Research</a>
+      <div class="nav-links">
+        <a href="#example">Sample Redline</a>
+        <a href="#pricing">Scope & Fees</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#intake">Submit Survey</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
     <header>
-      <div class="badge">Async • 48-Hour Turnaround • No Calls Required</div>
-      <h1>Stop Losing Leads to Flawed Survey Design.</h1>
-      <p class="subhead">
-        Expert, asynchronous survey teardowns grounded in cognitive psychology to eliminate bias,
-        cut drop-offs, and protect your ad spend.
+      <div class="kicker">Asynchronous Methodology Practice</div>
+      <h1>Your survey data is only as honest as your weakest question.</h1>
+      <p class="lead">
+        Line-by-line, Ph.D.-led survey audits delivered asynchronously within 48 hours.
+        Built for product and growth teams that need unbiased signal before spending engineering or ad budget.
       </p>
-      <a class="btn" href="#intake">Submit Your Survey for Review</a>
-      <p class="note">No payment due at intake. Slots are reviewed first to confirm scope.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#intake">Submit a Draft for Review</a>
+        <a class="btn-ghost" href="#example">See a sample redline ↓</a>
+      </div>
+      <div class="hero-meta">
+        <span>48-hour turnaround</span>
+        <span>No discovery calls</span>
+        <span>No payment until scope is confirmed</span>
+      </div>
     </header>
 
-    <section>
-      <div class="proof">
-        <strong>Why it pays for itself:</strong> Fixing a single leading question or drop-off point in your
-        onboarding, lead-capture, or PMF survey easily saves thousands in wasted ad spend and distorted roadmap decisions.
-      </div>
-    </section>
+    <section id="example">
+      <div class="section-label">Sample Deliverable</div>
+      <h2>What a redline actually catches</h2>
+      <p class="section-intro">
+        Most flawed surveys don’t look broken—they just quietly manufacture false positives.
+        Here is how a single typical product-discovery question gets audited and rewritten:
+      </p>
 
-    <section>
-      <h2>What You Get</h2>
-      <div class="card">
-        <ul>
-          <li><strong>Cognitive Bias Identification:</strong> Pinpoint leading, double-barreled, or ambiguous questions that skew your data.</li>
-          <li><strong>Completion Rate Optimization:</strong> Friction audit on survey length, question order, and response scales.</li>
-          <li><strong>Copy-Paste Rewrites:</strong> Line-by-line fixes ready to drop straight into Typeform, Qualtrics, or Google Forms.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Simple Pricing</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Pulse Check</h3>
-          <div class="price">$150</div>
-          <ul>
-            <li>Up to 5 questions</li>
-            <li>48-hour async turnaround</li>
-            <li>Redline review + top bias & clarity fixes</li>
-          </ul>
-          <br />
-          <a class="btn" href="#intake">Request Pulse Check</a>
+      <div class="specimen">
+        <div class="specimen-head">
+          <span>Exhibit A — Feature Validation Question</span>
+          <span>Redline Specimen</span>
         </div>
-        <div class="card">
-          <h3>Core Audit</h3>
-          <div class="price">$450</div>
-          <ul>
-            <li>Up to 15 questions</li>
-            <li>48-hour async turnaround</li>
-            <li>Full bias audit + copy-paste rewrites</li>
-          </ul>
-          <br />
-          <a class="btn" href="#intake">Request Core Audit</a>
-        </div>
-        <div class="card">
-          <h3>Full Optimization</h3>
-          <div class="price">$900</div>
-          <ul>
-            <li>16–30 questions</li>
-            <li>48-hour async turnaround</li>
-            <li>Rewrites + optional 15-min video walkthrough</li>
-          </ul>
-          <br />
-          <a class="btn" href="#intake">Request Full Audit</a>
+        <div class="specimen-body">
+          <div class="redline-block redline-before">
+            <div class="rl-tag">Before (Original Draft)</div>
+            <p><span class="strike">“How much would you love an automated reporting feature that saves your team hours every week?”</span><br />
+            <em>Scale: 1 (Somewhat) to 5 (Love it!)</em></p>
+            <p class="annotation">
+              <strong>Flaws identified:</strong> (1) <em>Leading premise</em> (“saves hours every week”) primes positive answers;
+              (2) <em>Hypothetical bias</em> asks for future enthusiasm instead of past behavior;
+              (3) <em>Unbalanced scale</em> removes any true neutral or negative option.
+            </p>
+          </div>
+          <div class="redline-block redline-after">
+            <div class="rl-tag">After (Rewritten for Signal)</div>
+            <p>“In the past 30 days, how many hours did your team spend manually compiling weekly reports?”<br />
+            <em>0 hours / 1–2 hours / 3–5 hours / 6+ hours / Not sure</em></p>
+            <p class="annotation">
+              <strong>Why it works:</strong> Measures concrete, recent effort and includes a clean zero/opt-out anchor.
+              If 70% choose “0–2 hours,” you just saved a sprint building something nobody urgently needs.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Who Is Behind This?</h2>
-      <div class="card">
-        <p style="color: var(--muted);">
-          Reviewed personally by a Ph.D. in Cognitive Psychology and senior quantitative researcher with experience
-          designing high-stakes measurement frameworks that have guided billion-dollar product and marketing budgets.
-          Built specifically for lean startup teams that need rigor without hiring full-time research staff.
-        </p>
+      <div class="section-label">Audit Scope</div>
+      <h2>What is reviewed in every teardown</h2>
+      <div class="method-grid">
+        <div class="method-item">
+          <h3>Cognitive Bias & Framing</h3>
+          <p>Flags leading phrasing, acquiescence bias, double-barreled items, and hypothetical willingness-to-pay traps.</p>
+        </div>
+        <div class="method-item">
+          <h3>Scale & Anchor Hygiene</h3>
+          <p>Fixes unbalanced Likert scales, missing “not applicable” options, and overlapping numerical buckets.</p>
+        </div>
+        <div class="method-item">
+          <h3>Order Effects & Fatigue</h3>
+          <p>Identifies question sequences that prime later answers or trigger straight-lining and early drop-off.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-label">Fixed-Fee Tiers</div>
+      <h2>Simple, scope-capped pricing</h2>
+      <p class="section-intro">
+        Every tier includes an annotated redline document and copy-paste replacement wording ready for Typeform, Qualtrics, or Google Forms.
+      </p>
+
+      <div class="pricing-grid">
+        <div class="tier">
+          <div class="tier-name">Pulse Check</div>
+          <div class="tier-price">$150</div>
+          <div class="tier-scope">Up to 5 questions · 48 hrs</div>
+          <ul>
+            <li>Question-by-question redline</li>
+            <li>Top bias & clarity fixes</li>
+            <li>Copy-paste replacement wording</li>
+          </ul>
+          <a class="btn" href="#intake">Select Pulse Check</a>
+        </div>
+        <div class="tier tier-featured">
+          <div class="tier-name">Core Audit</div>
+          <div class="tier-price">$450</div>
+          <div class="tier-scope">Up to 15 questions · 48 hrs</div>
+          <ul>
+            <li>Full bias, scale & flow audit</li>
+            <li>Drop-off & priming risk check</li>
+            <li>Complete rewritten survey script</li>
+          </ul>
+          <a class="btn" href="#intake">Select Core Audit</a>
+        </div>
+        <div class="tier">
+          <div class="tier-name">Full Optimization</div>
+          <div class="tier-price">$900</div>
+          <div class="tier-scope">16–30 questions · 48 hrs</div>
+          <ul>
+            <li>Comprehensive methodology audit</li>
+            <li>Full rewritten script & logic notes</li>
+            <li>Optional 15-minute video walkthrough</li>
+          </ul>
+          <a class="btn" href="#intake">Select Full Audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Principal Reviewer</div>
+      <h2>Who audits your survey</h2>
+      <div class="bio-box">
+        <div class="monogram">WR</div>
+        <div>
+          <h3>[Your Name], Ph.D.</h3>
+          <div class="bio-role">Principal Quantitative Researcher · Cognitive Psychology</div>
+          <p>
+            Every survey is reviewed personally—never delegated to junior analysts or automated templates.
+            My background spans a Ph.D. in Cognitive Psychology and senior quantitative research designing
+            conjoint analyses, experimental surveys, and measurement frameworks used to guide nine- and ten-figure product and marketing decisions.
+          </p>
+          <div class="bio-links">
+            <a href="[https://linkedin.com/in/your-profile]" target="_blank" rel="noopener">LinkedIn Profile</a>
+            <a href="#intake">Start a review</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-label">Details</div>
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Are my pre-launch questions kept confidential?</h3>
+          <p>Yes. Submitted drafts are stored privately via Tally, reviewed solely to complete your audit, and never shared, published, or used as examples without explicit written permission. Drafts are deleted upon request.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When do I pay?</h3>
+          <p>No payment is collected at intake. Once you submit your survey link, I confirm question count and fit within one business day and send a Stripe payment link. The 48-hour clock starts when payment clears.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is out of scope?</h3>
+          <p>Audits focus strictly on decision architecture, cognitive bias, and measurement rigor. Legal, regulatory, privacy compliance, and financial advice are outside scope.</p>
+        </div>
       </div>
     </section>
 
     <section id="intake">
-      <h2>Submit Your Survey</h2>
-      <div class="card">
+      <div class="section-label">Intake</div>
+      <h2>Submit your survey for review</h2>
+      <p class="section-intro">
+        Share a preview link (Typeform, Qualtrics, Google Forms, or view-only Doc) and a sentence on what decision the survey supports.
+      </p>
+      <div class="intake-card">
         <iframe
           data-tally-src="https://tally.so/embed/Vpl2Yl?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
           loading="lazy"
@@ -183,18 +605,19 @@
           frameborder="0"
           marginheight="0"
           marginwidth="0"
-          title="Survey Teardown Intake">
+          title="West Research Survey Audit Intake">
         </iframe>
         <script>
           var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
         </script>
       </div>
     </section>
+  </main>
 
-    <footer>
-      <p>Asynchronous Survey Teardown Service • Limited slots per month</p>
-      <p style="margin-top: 0.25rem;">Analysis is based solely on submitted drafts and stated research goals.</p>
-    </footer>
-  </div>
+  <footer class="wrap">
+    <span>© 2026 West Research · Asynchronous Survey Methodology</span>
+    <span>Reviews reflect research-design judgment based solely on submitted drafts.</span>
+  </footer>
+
 </body>
 </html>
